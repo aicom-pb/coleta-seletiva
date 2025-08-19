@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coleta Seletiva - Pimenta Bueno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --secondary: #ff9800;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            /* Adiciona a imagem de fundo com um gradiente por cima para garantir a legibilidade do texto */
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.85), rgba(27, 94, 32, 0.85)), url('assets/images/Pimenta-Bueno-Ro.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .header-content {
+            position: relative;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+        
+        /* Waste Types */
+        .waste-types {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            flex: 1 1 300px;
+            max-width: 450px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .common-waste .card-header {
+            background-color: #9e9e9e;
+        }
+        
+        .recyclable .card-header {
+            background-color: var(--primary);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-body ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .card-body li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .card-body li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Colors Guide Section */
+        .colors-guide {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .colors-guide-image {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .colors-guide-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Schedule Section */
+        .schedule {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .schedule-container {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        td {
+            padding: 1rem;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .schedule-container td {
+            padding: 0;
+            vertical-align: top;
+        }
+        
+        .schedule-container ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .schedule-container li {
+            padding: 0.75rem 1rem;
+        }
+
+        .schedule-container li:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1 1 300px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 1rem 0;
+            }
+            
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .waste-types, .schedule {
+                padding: 2rem 0;
+            }
+            
+            .card {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h1>PIMENTA BUENO TEM COLETA SELETIVA!</h1>
+                <p class="tagline">SEPARE SEUS RECICLÁVEIS, NÓS RECOLHEMOS!</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Faça parte da mudança!</h1>
+            <p>Ajude a preservar o meio ambiente e contribua para uma cidade mais limpa e sustentável. A coleta seletiva é simples e faz toda a diferença!</p>
+        </div>
+    </section>
+
+    <!-- Waste Types -->
+    <section class="waste-types">
+        <div class="container">
+            <h2 class="section-title">Como Separar o Seu Lixo</h2>
+            
+            <div class="cards">
+                <!-- Common Waste Card -->
+                <div class="card common-waste">
+                    <div class="card-header">
+                        <div class="icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <h3>LIXO COMUM <span>NA LIXEIRA</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Descarte corretamente na lixeira comum:</p>
+                        <ul>
+                            <li>Restos de comida</li>
+                            <li>Lixo de banheiro</li>
+                            <li>Lixo de varrição</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Recyclable Waste Card -->
+                <div class="card recyclable">
+                    <div class="card-header">
+                        <div class="icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h3>RECICLÁVEIS <span>NA SACOLA DE RÁFIA</span></h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Separe para coleta seletiva na sacola de ráfia:</p>
+                        <ul>
+                            <li>Embalagens</li>
+                            <li>Isopor</li>
+                            <li>Papéis</li>
+                            <li>Garrafas PET</li>
+                            <li>Latinhas</li>
+                            <li>Plásticos</li>
+                            <li>Papelão</li>
+                            <li>Vidros</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Colors Guide -->
+    <section class="colors-guide">
+        <div class="container">
+            <h2 class="section-title">Guia de Cores da Coleta Seletiva</h2>
+            <div class="colors-guide-image">
+                <img src="assets/images/lixo-cores.jpg" alt="Guia de cores para a separação do lixo reciclável: Azul para Papel, Vermelho para Plástico, Verde para Vidro e Amarelo para Metal.">
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule">
+        <div class="container">
+            <h2 class="section-title">Cronograma de Coleta por Bairro</h2>
+            
+            <div class="schedule-container">
+                <p>Confira abaixo os dias da semana em que a coleta seletiva passa no seu bairro:</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SEGUNDA-FEIRA</th>
+                                <th>TERÇA-FEIRA</th>
+                                <th>QUARTA-FEIRA</th>
+                                <th>QUINTA-FEIRA</th>
+                                <th>SEXTA-FEIRA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <ul>
+                                        <li>Centro e comércios</li>
+                                        <li>Jardim das Oliveiras</li>
+                                        <li>Planeiros</li>
+                                        <li>Beira Rio</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>Vila Nova</li>
+                                        <li>CTC</li>
+                                        <li>Bela Vista</li>
+                                        <li>Itaporanga</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>Comércio - Supermercados</li>
+                                        <li>Nova Pimenta</li>
+                                        <li>Encontro das Águas</li>
+                                        <li>Vila do Sossego</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>BNH 1 e BNH 2</li>
+                                        <li>Alvorada</li>
+                                        <li>Seringal</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>Liberdade</li>
+                                        <li>Triângulo Verde</li>
+                                        <li>Apidiá</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Coleta Seletiva</h3>
+                    <p>Pimenta Bueno - Rondônia</p>
+                    <p>Juntos por uma cidade mais limpa e sustentável!</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/PrefeituradePimentaBueno"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/prefeiturapb/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@PrefeituradePimentaBueno"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Prefeitura Municipal de Pimenta Bueno. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito de destaque ao passar o mouse nos cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
